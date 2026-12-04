@@ -7,8 +7,8 @@ Implemente uma função em Python chamada `imagem_espelhada()` que retorne a ima
 
 A Figura 1 mostra um exemplo em que $v'$ é a imagem espelhada de $v$.
 
-![Figura 1 - Exemplo tridimensional](images/figura1_enunciado.webp)
-
+![Figura 1 - Exemplo tridimensional](./figura1_enunciado.webp)
+https://github.com/leo-fcorreia/alc-p2-Q5-Leandro/blob/main/exemplo.webp
 ## Solução
 
 O espelho é o plano $P=\mathrm{span}(u,w)$, que passa pela origem. Seja $p$ a projeção ortogonal de $v$ sobre esse plano. Podemos decompor:
@@ -198,7 +198,7 @@ v'=2p-v
 
 A componente perpendicular muda de $(0,0,3)^T$ para $(0,0,-3)^T$, enquanto a projeção $p=(2,1,0)^T$ permanece a mesma.
 
-![Ilustração do exemplo calculado](images/exemplo.webp)
+![Ilustração do exemplo calculado](./exemplo.webp)
 
 ## Requisitos e execução
 
