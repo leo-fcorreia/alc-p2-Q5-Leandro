@@ -7,35 +7,35 @@ Implemente uma função em Python chamada `imagem_espelhada()` que retorne a ima
 
 A Figura 1 mostra um exemplo em que $v'$ é a imagem espelhada de $v$.
 
-![Figura 1 — Exemplo tridimensional](images/figura1_enunciado.webp)
+![Figura 1 - Exemplo tridimensional](images/figura1_enunciado.webp)
 
 ## Solução
 
-O espelho é o plano $P=\operatorname{span}\{u,w\}$, que passa pela origem. Seja $p$ a projeção ortogonal de $v$ sobre esse plano. Podemos decompor:
+O espelho é o plano $P=\mathrm{span}(u,w)$, que passa pela origem. Seja $p$ a projeção ortogonal de $v$ sobre esse plano. Podemos decompor:
 
-$$
+```math
 v=p+(v-p).
-$$
+```
 
 A reflexão mantém a componente $p$, pertencente ao plano, e inverte a componente perpendicular $v-p$:
 
-$$
+```math
 v'=p-(v-p)=\boxed{2p-v}.
-$$
+```
 
-Nesta solução, calculamos a projeção usando uma base ortonormal $\{e_1,e_2\}$ obtida por Gram–Schmidt:
+Nesta solução, calculamos a projeção usando uma base ortonormal formada por $e_1$ e $e_2$, obtida por Gram–Schmidt:
 
-$$
-e_1=\frac{u}{\|u\|},\qquad
+```math
+e_1=\frac{u}{\lVert u\rVert},\qquad
 w_\perp=w-\langle w,e_1\rangle e_1,\qquad
-e_2=\frac{w_\perp}{\|w_\perp\|}.
-$$
+e_2=\frac{w_\perp}{\lVert w_\perp\rVert}.
+```
 
 Então:
 
-$$
+```math
 p=\langle v,e_1\rangle e_1+\langle v,e_2\rangle e_2.
-$$
+```
 
 Os geradores precisam ser linearmente independentes para definir um plano bidimensional. A função vale para $n\geq2$ e devolve um vetor coluna `(n, 1)`.
 
@@ -64,77 +64,137 @@ O vetor retornado não é arredondado.
 
 Considere o seguinte exemplo numérico em $\mathbb{R}^3$:
 
-$$
-v=\begin{pmatrix}2\\1\\3\end{pmatrix},\qquad
-u=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad
-w=\begin{pmatrix}1\\1\\0\end{pmatrix}.
-$$
+```math
+v=\begin{pmatrix}
+2 \\
+1 \\
+3
+\end{pmatrix},\qquad
+u=\begin{pmatrix}
+1 \\
+0 \\
+0
+\end{pmatrix},\qquad
+w=\begin{pmatrix}
+1 \\
+1 \\
+0
+\end{pmatrix}.
+```
 
 Os geradores formam o plano $z=0$, pois:
 
-$$
-a u+b w=\begin{pmatrix}a+b\\b\\0\end{pmatrix}.
-$$
+```math
+a u+b w=\begin{pmatrix}
+a+b \\
+b \\
+0
+\end{pmatrix}.
+```
 
 Eles não são perpendiculares: $\langle u,w\rangle=1$. Aplicamos Gram–Schmidt para obter uma base ortonormal desse plano. Neste exemplo, as escalas dos dois geradores são 1, portanto o reescalonamento do código não modifica seus valores.
 
 ### 1. Primeiro vetor da base
 
-$$
-\|u\|=\sqrt{1^2+0^2+0^2}=1,
+```math
+\lVert u\rVert=\sqrt{1^2+0^2+0^2}=1,
 \qquad
-e_1=\frac{u}{\|u\|}=\begin{pmatrix}1\\0\\0\end{pmatrix}.
-$$
+e_1=\frac{u}{\lVert u\rVert}=\begin{pmatrix}
+1 \\
+0 \\
+0
+\end{pmatrix}.
+```
 
 ### 2. Segundo vetor da base
 
 Calculamos a componente de $w$ na direção de $e_1$:
 
-$$
+```math
 \langle w,e_1\rangle=1\cdot1+1\cdot0+0\cdot0=1.
-$$
+```
 
 Retirando essa componente:
 
-$$
+```math
 w_\perp
-=\begin{pmatrix}1\\1\\0\end{pmatrix}
--1\begin{pmatrix}1\\0\\0\end{pmatrix}
-=\begin{pmatrix}0\\1\\0\end{pmatrix}.
-$$
+=\begin{pmatrix}
+1 \\
+1 \\
+0
+\end{pmatrix}
+-1\begin{pmatrix}
+1 \\
+0 \\
+0
+\end{pmatrix}
+=\begin{pmatrix}
+0 \\
+1 \\
+0
+\end{pmatrix}.
+```
 
-A segunda passagem do código subtrai zero neste exemplo, pois $\langle w_\perp,e_1\rangle=0$. Como $\|w_\perp\|=1$:
+A segunda passagem do código subtrai zero neste exemplo, pois $\langle w_\perp,e_1\rangle=0$. Como $\lVert w_\perp\rVert=1$:
 
-$$
-e_2=\begin{pmatrix}0\\1\\0\end{pmatrix}.
-$$
+```math
+e_2=\begin{pmatrix}
+0 \\
+1 \\
+0
+\end{pmatrix}.
+```
 
 ### 3. Projeção no plano
 
-$$
+```math
 \langle v,e_1\rangle=2\cdot1+1\cdot0+3\cdot0=2,
-$$
+```
 
-$$
+```math
 \langle v,e_2\rangle=2\cdot0+1\cdot1+3\cdot0=1.
-$$
+```
 
 Logo:
 
-$$
-p=2\begin{pmatrix}1\\0\\0\end{pmatrix}
-+1\begin{pmatrix}0\\1\\0\end{pmatrix}
-=\begin{pmatrix}2\\1\\0\end{pmatrix}.
-$$
+```math
+p=2\begin{pmatrix}
+1 \\
+0 \\
+0
+\end{pmatrix}
++1\begin{pmatrix}
+0 \\
+1 \\
+0
+\end{pmatrix}
+=\begin{pmatrix}
+2 \\
+1 \\
+0
+\end{pmatrix}.
+```
 
 ### 4. Imagem espelhada
 
-$$
+```math
 v'=2p-v
-=\begin{pmatrix}4\\2\\0\end{pmatrix}
--\begin{pmatrix}2\\1\\3\end{pmatrix}
-=\boxed{\begin{pmatrix}2\\1\\-3\end{pmatrix}}.
-$$
+=\begin{pmatrix}
+4 \\
+2 \\
+0
+\end{pmatrix}
+-\begin{pmatrix}
+2 \\
+1 \\
+3
+\end{pmatrix}
+=\boxed{\begin{pmatrix}
+2 \\
+1 \\
+-3
+\end{pmatrix}}.
+```
 
 A componente perpendicular muda de $(0,0,3)^T$ para $(0,0,-3)^T$, enquanto a projeção $p=(2,1,0)^T$ permanece a mesma.
 
@@ -178,3 +238,4 @@ v' =
  [ 1.]
  [-3.]]
 ```
+
